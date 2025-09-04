@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran Siswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #2d3748;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            background: #f7fafc;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            outline: none;
+            background: white;
+            border: 2px solid #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .hasil {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(72, 187, 120, 0.3);
+        }
+
+        .hasil h2 {
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 24px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hasil p {
+            margin: 12px 0;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hasil p:last-of-type {
+            text-align: center;
+            font-weight: 600;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+        }
+
+        .required {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+
+        /* Animasi untuk form muncul */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Efek floating untuk label */
+        .form-group:focus-within label {
+            color: #667eea;
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Form Pendaftaran Siswa</h1>
+        
+        <form id="siswaForm">
+            <div class="form-group">
+                <label for="namaLengkap">Nama Lengkap <span class="required">*</span></label>
+                <input type="text" id="namaLengkap" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggalLahir">Tanggal Lahir <span class="required">*</span></label>
+                <input type="date" id="tanggalLahir" required>
+            </div>
+
+            <div class="form-group">
+                <label for="jenisKelamin">Jenis Kelamin <span class="required">*</span></label>
+                <select id="jenisKelamin" required>
+                    <option value="">Pilih Jenis Kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                </select>
+            </div>
+
+            <div 
+                <label for="kelas">kelas</label><br>
+                <input type="text" id="kelas" style="width: 100%" required=>
+
+            <div class="form-group">
+                <label for="alamat">Alamat <span class="required">*</span></label>
+                <input type="text" id="alamat" placeholder="Masukkan alamat lengkap" required>
+            </div>
+
+            <div class="form-group">
+                <label for="namaOrangTua">Nama Orang Tua <span class="required">*</span></label>
+                <input type="text" id="namaOrangTua" required>
+            </div>
+
+            <button type="submit">Daftar</button>
+        </form>
+
+        <div id="hasilPendaftaran" class="hasil" style="display:none;"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById("siswaForm");
+        const hasil = document.getElementById("hasilPendaftaran");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Ambil semua nilai input
+            const namaLengkap = document.getElementById("namaLengkap").value;
+            const tanggalLahir = document.getElementById("tanggalLahir").value;
+            const jenisKelamin = document.getElementById("jenisKelamin").value;
+            const kelas = document.getElementById("kelas").value;
+            const alamat = document.getElementById("alamat").value;
+            const namaOrangTua = document.getElementById("namaOrangTua").value;
+
+            // Format tanggal
+            const tanggal = new Date(tanggalLahir);
+            const tanggalFormat = tanggal.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            // Tampilkan hasil pendaftaran
+            hasil.style.display = "block";
+            hasil.innerHTML = `
+                <h2>✅ PENDAFTARAN BERHASIL!</h2>
+                <p><strong>Nama Lengkap:</strong> ${namaLengkap}</p>
+                <p><strong>Tanggal Lahir:</strong> ${tanggalFormat}</p>
+                <p><strong>Jenis Kelamin:</strong> ${jenisKelamin}</p>
+                <p><strong>Kelas:</strong> ${kelas}</p>
+                <p><strong>Alamat:</strong> ${alamat}</p>
+                <p><strong>Nama Orang Tua:</strong> ${namaOrangTua}</p>
+                <br>
+                <p style="text-align: center; color: #27ae60; font-weight: bold;">
+                    Data siswa berhasil disimpan!
+                </p>
+            `;
+
+            // Scroll ke hasil
+            hasil.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
